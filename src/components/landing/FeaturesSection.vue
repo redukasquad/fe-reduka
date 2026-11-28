@@ -213,7 +213,6 @@ onMounted(() => {
 
       <div class="chart-block bg-background border border-border rounded-2xl p-6 md:p-8">
 
-        <!-- Block header -->
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
           <div class="space-y-1">
             <span class="text-xs font-semibold tracking-widest uppercase text-primary flex items-center gap-1.5">
@@ -227,7 +226,6 @@ onMounted(() => {
             </p>
           </div>
 
-          <!-- Quick stat badges -->
           <div class="flex flex-wrap gap-2">
             <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20">
               <Icon icon="lucide:users" class="size-4 text-primary" />
@@ -247,7 +245,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Legend -->
         <div class="flex items-center gap-5 mb-5">
           <div class="flex items-center gap-2">
             <span class="block w-4 h-3 rounded-sm bg-primary" />
@@ -259,10 +256,8 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Bar chart (role="img": ringkasan data dibacakan lewat aria-label) -->
         <div class="flex gap-2" role="img" :aria-label="chartLabel">
 
-          <!-- Y-axis labels: diposisikan absolut agar tepat sejajar dengan gridline -->
           <div class="relative shrink-0 w-10" aria-hidden="true" :style="{ height: `${PLOT_PX}px` }">
             <span v-for="t in Y_TICKS" :key="t"
               class="y-lbl absolute right-1 translate-y-1/2 text-[10px] text-muted-foreground leading-none opacity-0 whitespace-nowrap"
@@ -271,23 +266,19 @@ onMounted(() => {
             </span>
           </div>
 
-          <!-- Main chart area -->
           <div class="flex-1 min-w-0 overflow-x-auto max-w-full" aria-hidden="true">
 
             <div class="relative" :style="{ height: `${PLOT_PX}px` }">
-              <!-- Grid lines (absolut dari bawah, skala sama dengan bar) -->
               <div class="absolute inset-0 pointer-events-none">
                 <div v-for="t in Y_TICKS.slice(1)" :key="t"
                   class="absolute inset-x-0 border-t border-dashed border-border"
                   :style="{ bottom: `${yPos(t)}px` }" />
               </div>
 
-              <!-- Bars — items-end agar bar tumbuh ke atas -->
               <div class="relative z-10 flex items-end justify-around h-full gap-2 px-2">
                 <div v-for="(d, i) in bars" :key="d.year"
                   class="flex items-end justify-center gap-1 flex-1">
 
-                  <!-- Siswa -->
                   <div class="flex flex-col items-center justify-end">
                     <span :id="`val-s-${i}`"
                       class="val-lbl hidden md:block mb-1 text-[10px] font-semibold leading-none text-primary opacity-0">
@@ -302,7 +293,6 @@ onMounted(() => {
                     />
                   </div>
 
-                  <!-- Alumni -->
                   <div class="flex flex-col items-center justify-end">
                     <span :id="`val-a-${i}`"
                       class="val-lbl alumni-text hidden md:block mb-1 text-[10px] font-semibold leading-none opacity-0">
@@ -320,10 +310,8 @@ onMounted(() => {
               </div>
             </div>
 
-            <!-- X-axis -->
             <div class="border-t border-border" />
 
-            <!-- X labels (gap & padding sama dengan baris bar agar sejajar) -->
             <div class="flex justify-around mt-2 gap-2 px-2">
               <div v-for="(d, i) in bars" :key="d.year"
                 :id="`lbl-${i}`"
@@ -334,7 +322,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Tabel ringkas untuk layar kecil (nilai bar tidak bisa dibaca via tooltip di layar sentuh) -->
         <div class="md:hidden mt-5 pt-4 border-t border-border overflow-x-auto">
           <table class="w-full text-xs">
             <caption class="sr-only">Data siswa aktif dan alumni per tahun</caption>
@@ -373,8 +360,6 @@ onMounted(() => {
   box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.1);
 }
 
-/* Warna seri Alumni: amber dari token --ring terlalu terang di latar putih
-   (kontras rendah), jadi dipakai varian lebih gelap untuk bar & teks. */
 .chart-block {
   --alumni: oklch(0.7 0.16 70);
   --alumni-text: oklch(0.5 0.12 70);
